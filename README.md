@@ -18,7 +18,7 @@ You can probably see the temptation. If the bucket leaks less, then of course it
 
 That's what this repository works out.
 
-![Overview of the study](ComputationalBiology/fig/fig_overview.png)
+![Overview of the study](ComputationalBiology/fig/fig_overview.pdf)
 
 ## 1. From "More Spikes" to a Hypothesis We Can Test
 
@@ -55,7 +55,7 @@ Every script uses the same equations, which live in one place: [`kode/model.py`]
 
 With only two variables we can draw the whole life of the neuron on a flat map, the **phase plane**. Where the two nullclines cross, nothing changes: that's an equilibrium. If it is stable, the neuron rests. If it is not, the neuron keeps circling, and every lap is one spike.
 
-![Phase planes](ComputationalBiology/fig/fig_phase.png)
+![Phase planes](ComputationalBiology/fig/fig_phase.pdf)
 
 **Reading this graph.** The solid and dashed lines are the nullclines, and the thin curves are trajectories. A large black circle is a stable equilibrium, where the neuron can stay silent. In panels (c) and (e) there is no stable equilibrium left, so the trajectories settle on a loop and the neuron fires again and again.
 
@@ -86,7 +86,7 @@ It's like an exam. If the model had already seen the answers, a good score would
 
 We take the fitted control population, multiply the current by $\rho$, and only then compare it with the Tg data.
 
-![Prediction test](ComputationalBiology/fig/fig_prediction.png)
+![Prediction test](ComputationalBiology/fig/fig_prediction.pdf)
 
 **Reading this graph.** Circles are control data (used for fitting), squares are Tg data (held out). The gray line is "nothing changed". The blue line multiplies the current by the resistance ratio, and it moves toward the squares without being told where they are.
 
@@ -103,7 +103,7 @@ Look at the shaded area in the lower panels above. Beyond 200 pA the real neuron
 
 To find out, we repeated the test in a more detailed model with sodium channels, potassium channels and a slow current that provides adaptation:
 
-![Sodium-potassium model](ComputationalBiology/fig/figS_sodium.png)
+![Sodium-potassium model](ComputationalBiology/fig/figS_sodium.pdf)
 
 With the same resistance ratio, the error above 200 pA falls from **5.45 to 0.46 spikes** in the best of three variants. The problem was the simple model, not the resistance idea. This step was added after we knew the main results, so please read it as exploration, not as proof. The details are in `supplementary.pdf`.
 
