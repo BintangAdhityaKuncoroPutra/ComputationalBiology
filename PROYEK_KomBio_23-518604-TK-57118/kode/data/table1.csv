@@ -1,0 +1,5 @@
+study,group,rest_mV,rest_err,threshold_mV,threshold_err,Rin_MOhm,Rin_err,rheo_pA,rheo_err
+K,control,-68.8,0.9,-40.2,0.6,184.4,10.1,88.8,6
+K,Tg,-67,1,-39.9,0.6,221.1,10.6,70,6.5
+W,control,-70,0.7,-44.5,0.6,159.4,8,90,9.2
+W,Tg,-63.6,1,-43.6,1.5,185.6,13.5,55,3.6
