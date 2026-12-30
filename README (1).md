@@ -199,4 +199,4 @@ Units: $V$ in mV, time in ms, model current $J$ in µA/cm², injected current $I
 
 ## Use of AI
 
-OpenAI ChatGPT and Anthropic Claude assisted with literature search, model design, code, digitization, analysis and drafting. The author made the research decisions and takes responsibility for the content.
+AI tools assisted with brainstorming, code generation, preliminary analysis of results, and determining the direction of model revisions.
