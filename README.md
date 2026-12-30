@@ -7,6 +7,12 @@ Computational Biology (TBM263214) · 2026
 
 Prefrontal neurons from HIV-1 transgenic (Tg) rats fired more spikes than controls at the same injected current in two published studies. We asked how much of this difference a model could predict using only the measured increase in input resistance.
 
+## Archive and citation
+
+[Zenodo DOI: 10.5281/zenodo.25799846](https://doi.org/10.5281/zenodo.25799846) · [GitHub release v1.0.0](https://github.com/BintangAdhityaKuncoroPutra/ComputationalBiology/releases/tag/v1.0.0)
+
+Putra, Bintang Adhitya Kuncoro (2026). *Passive input rescaling and prefrontal excitability in HIV-1 transgenic rats* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25799846
+
 ## Project files
 
 [Q1–Q10 and A1–A7 checklist](PROYEK_KomBio_23-518604-TK-57118/Checklist_Q1.pdf) · [Turnitin report](PROYEK_KomBio_23-518604-TK-57118/Paper%20-%20Turnitin.pdf)
@@ -50,6 +56,8 @@ python kode/reproduce.py
 | [sensitivity.py](PROYEK_KomBio_23-518604-TK-57118/kode/sensitivity.py) | Evaluates sensitivity to model parameters |
 | [xppaut_batch.py](PROYEK_KomBio_23-518604-TK-57118/kode/xppaut_batch.py) | Checks numerical results when XPPAUT is installed |
 | figures.py and figures_en.py | Generate figures in Indonesian and English |
+
+**Figure outputs in v1.0.0.** Work in a separate copy. The workflow writes English figures to `versi_inggris/latex/fig/` and overwrites `latex/fig/` with Indonesian figures. When rebuilding the archived English manuscript, copy the regenerated English PDFs into `latex/fig/` before compiling.
 
 **Repeat runs.** Use `python kode/reproduce.py --quick` only after the dynamics results are available. This skips `dynamics.py` and reruns the population, sensitivity and figure steps.
 
