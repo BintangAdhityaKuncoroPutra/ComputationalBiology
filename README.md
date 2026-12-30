@@ -3,9 +3,17 @@
 **Bintang Adhitya Kuncoro Putra** · Universitas Gadjah Mada  
 Computational Biology (TBM263214) · 2026
 
-[Paper (Indonesian)](PROYEK_KomBio_23-518604-TK-57118/Paper.pdf) · [Supplement](PROYEK_KomBio_23-518604-TK-57118/Supplementary.pdf) · [Notebook](PROYEK_KomBio_23-518604-TK-57118/kode/Bintang_Cerita_Neuron_HIV1_Morris_Lecar.ipynb) · [Data](PROYEK_KomBio_23-518604-TK-57118/kode/data/) · [LaTeX source](PROYEK_KomBio_23-518604-TK-57118/latex/)
+[Paper (English)](PROYEK_KomBio_23-518604-TK-57118/Paper.pdf) · [Supplement](PROYEK_KomBio_23-518604-TK-57118/Supplementary.pdf) · [Notebook](PROYEK_KomBio_23-518604-TK-57118/kode/Bintang_Cerita_Neuron_HIV1_Morris_Lecar.ipynb) · [Data](PROYEK_KomBio_23-518604-TK-57118/kode/data/) · [LaTeX source](PROYEK_KomBio_23-518604-TK-57118/latex/)
 
 Prefrontal neurons from HIV-1 transgenic (Tg) rats fired more spikes than controls at the same injected current in two published studies. We asked how much of this difference a model could predict using only the measured increase in input resistance.
+
+## Project files
+
+[Q1–Q10 and A1–A7 checklist](PROYEK_KomBio_23-518604-TK-57118/Checklist_Q1.pdf) · [Turnitin report](PROYEK_KomBio_23-518604-TK-57118/Paper%20-%20Turnitin.pdf)
+
+The manuscript is 12 pages and the supplement is 6 pages. The Turnitin report records 2% overall similarity after excluding the bibliography, cited text and matches shorter than eight words.
+
+The course submission ZIP uses lowercase filenames and places the paper, checklist, supplement and Turnitin report alongside the LaTeX and code directories. The separate student directory contains earlier coursework and is excluded from source archives.
 
 ## Main result
 
@@ -52,7 +60,7 @@ sudo apt install xppaut xvfb xdotool imagemagick
 python kode/reproduce.py --gui
 ```
 
-The driver covers the Morris–Lecar analysis. It does not run the additional sodium–potassium model discussed in the study.
+The driver covers the Morris–Lecar analysis.
 
 ## How the prediction works
 
