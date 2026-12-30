@@ -1,0 +1,36 @@
+key,tahun,judul,jurnal_atau_penerbit,doi,kuartil_terbaik_SJR_2025_kecuali_disebut,verifikasi_30_Des_2026
+r001,2026,The prefrontal cortex as a target of HIV-1 neurotoxicity: molecular mechanisms of viral protein-mediated neurodegeneration and executive dysfunction,Front Cell Neurosci,10.3389/fncel.2026.1899622,Q2,record Crossref
+r003,2025,Methamphetamine and neuroHIV suppress astrocytic potassium channel function in the medial prefrontal cortex via different mechanisms,Front Pharmacol,10.3389/fphar.2025.1691165,Q1,halaman jurnal
+r004,2020,Region-specific effects of HIV-1 Tat on intrinsic electrophysiological properties of pyramidal neurons in mouse prefrontal cortex and hippocampus,J Neurophysiol,10.1152/jn.00029.2020,Q2,halaman jurnal dan PMC
+r008,2022,HIV-Induced Hyperactivity of Striatal Neurons Is Associated with Dysfunction of Voltage-Gated Calcium and Potassium Channels at Middle Age,Membranes (Basel),10.3390/membranes12080737,belum diverifikasi,record Crossref
+r012,2019,Aging and HIV-1 alter the function of specific K$^+$ channels in prefrontal cortex pyramidal neurons,Neurosci Lett,10.1016/j.neulet.2019.134341,Q3,abstrak PMC
+r013,2016,Combined chronic blockade of hyper-active L-type calcium channels and NMDA receptors ameliorates HIV-1 associated hyper-excitability of mPFC pyramidal neurons,Neurobiol Dis,10.1016/j.nbd.2016.06.008,Q1,PMC
+r015,2016,HIV-1 Transgenic Rat Prefrontal Cortex Hyper-Excitability is Enhanced by Cocaine Self-Administration,Neuropsychopharmacology,10.1038/npp.2015.366,Q1,PMC
+r112,2014,Bifurcation analysis of a Morris-Lecar neuron model,Biol Cybern,10.1007/s00422-013-0580-4,Q2,record Crossref
+r203,2025,Evolving strategies in the diagnosis and treatment of HIV-associated neurocognitive disorders,Rev Neurosci,10.1515/revneuro-2025-0004,Q1,record Crossref
+r208,2025,"HIV-associated neurocognitive disorders (HAND): Optimal diagnosis, antiviral therapy, pharmacological treatment, management, and future scopes",J Neurol Sci,10.1016/j.jns.2025.123410,"Q1 (Neurology clinical), Q2 (Neurology)",halaman WFN
+r209,2024,"Cognitive impairment in people living with HIV: mechanisms, controversies, and future perspectives",Trends Mol Med,10.1016/j.molmed.2024.06.005,belum diverifikasi,record Crossref
+r210,2023,Cognitive impairment in people living with HIV: consensus recommendations for a new approach,Nat Rev Neurol,10.1038/s41582-023-00813-2,Q1,halaman jurnal
+r304,2025,Upregulated HCN currents and reduced intrinsic excitability in prefrontal cortical pyramidal neurons after maternal separation,Neurobiol Dis,10.1016/j.nbd.2025.107186,Q1,record Crossref
+r414,2022,Optimal control methods for nonlinear parameter estimation in biophysical neuron models,PLoS Comput Biol,10.1371/journal.pcbi.1010479,Q1,record Crossref
+r419,2022,Parameter Estimation of Two Spiking Neuron Models With Meta-Heuristic Optimization Algorithms,Front Neuroinform,10.3389/fninf.2022.771730,Q2,halaman jurnal
+r504,2025,HIV-1 Tat protein alters medial prefrontal cortex neuronal activity and recognition memory,iScience,10.1016/j.isci.2025.112075,belum diverifikasi,record Crossref; isi dari deskripsi penulis di Mendeley Data
+r506,2024,"The prefrontal cortex, but not the medial temporal lobe, is associated with episodic memory in middle-aged persons with HIV",J Int Neuropsychol Soc,10.1017/s1355617724000596,Q2,halaman jurnal
+r508,2024,"Medial prefrontal cortex connectivity with the nucleus accumbens is related to HIV serostatus, perceptions of psychological stress, and monocyte expression of TNF-$\alpha$",Brain Behav Immun Health,10.1016/j.bbih.2024.100844,Q1,PubMed
+r509,2023,Microglia proliferation underlies synaptic dysfunction in the prefrontal cortex: implications for the pathogenesis of HIV-1-associated neurocognitive and affective alterations,J NeuroVirol,10.1007/s13365-023-01147-x,Q3,halaman jurnal
+r616,2025,Mechanisms and implications of high depolarization baseline offsets in conductance-based neuronal models,J Neurophysiol,10.1152/jn.00617.2024,Q2,record Crossref
+r617,2024,Exact Analysis of the Subthreshold Variability for Conductance-Based Neuronal Models with Synchronous Synaptic Inputs,Phys Rev X,10.1103/physrevx.14.011021,Q1,PMC
+r704,2018,"Credibility, Replicability, and Reproducibility in Simulation for Biomedicine and Clinical Applications in Neuroscience",Front Neuroinform,10.3389/fninf.2018.00018,Q2,record Crossref
+rDOI,2020,SciPy 1.0: fundamental algorithms for scientific computing in Python,Nat Methods,10.1038/s41592-019-0686-2,Q1 (SJR 2019),record Crossref
+rTIT,1981,Voltage oscillations in the barnacle giant muscle fiber,Biophys J,10.1016/s0006-3495(81)84782-0,Q1,"katalog dan ModelDB (vol. 35, 193-213)"
+passive,2014,Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition,Cambridge University Press,,buku,halaman Cambridge University Press
+koch2023,2023,Loss or gain of function? Effects of ion channel mutations on neuronal firing depend on the neuron type,Front Neurol,10.3389/fneur.2023.1194811,Q2,halaman jurnal
+zhang2024,2024,"Dynamic gain decomposition reveals functional effects of dendrites, ion channels, and input statistics in population coding",J Neurosci,10.1523/JNEUROSCI.0799-23.2023,Q1,halaman jurnal
+gonzalez2025,2025,Synaptic alterations in pyramidal cells following genetic manipulation of neuronal excitability in monkey prefrontal cortex,J Neurophysiol,10.1152/jn.00326.2024,Q2,PubMed
+sokolova2019,2019,Reduced intrinsic excitability of CA1 pyramidal neurons in human immunodeficiency virus (HIV) transgenic rats,Brain Res,10.1016/j.brainres.2019.146431,Q2,record Crossref
+rinzel2013,2013,"Nonlinear dynamics of neuronal excitability, oscillations, and coincidence detection",Commun Pure Appl Math,10.1002/cpa.21469,Q1 (SJR 2019),PMC
+prescott2008,2008,Biophysical basis for three distinct dynamical mechanisms of action potential initiation,PLoS Comput Biol,10.1371/journal.pcbi.1000198,Q1,record Crossref
+tsumoto2006,2006,Bifurcations in Morris--Lecar neuron model,Neurocomputing,10.1016/j.neucom.2005.03.006,Q1,record Crossref
+rinzel1998,1998,Analysis of neural excitability and oscillations,MIT Press,,buku,salinan bab (OIST) dan ModelDB
+ermentrout2010,2010,Mathematical Foundations of Neuroscience,Springer,,buku,situs penulis
+xpp2002,2002,"Simulating, Analyzing, and Animating Dynamical Systems: A Guide to {XPPAUT} for Researchers and Students",SIAM,,buku,record Crossref

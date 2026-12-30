@@ -1,0 +1,316 @@
+% TBM263214 final project. pdfLaTeX + BibTeX: pdflatex main; bibtex main; pdflatex main; pdflatex main
+\documentclass[10pt,journal]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,url}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\graphicspath{{fig/}}
+\newcommand{\den}{\ensuremath{\mu\mathrm{A/cm}^2}}
+\newcommand{\ms}{\ensuremath{\mathrm{ms}}}
+% For the Computer Society layout write [10pt,journal,compsoc] in the first line.
+\renewcommand{\IEEEcompsocdiamondline}{}
+\begin{document}
+\title{Does Passive Input Rescaling Explain Prefrontal Hyperexcitability in HIV-1 Transgenic Rats? Phase-Plane and Bifurcation Analysis of Morris--Lecar Populations}
+\author{Bintang~Adhitya~Kuncoro~Putra\thanks{B. A. K. Putra is with the Biomedical Engineering Program, Department of Electrical Engineering and Information Technology, Universitas Gadjah Mada, Yogyakarta, Indonesia. Final project, TBM263214 Computational Biology, 2026.}\\{\normalsize (23/518604/TK/57118)}}
+\markboth{}{}
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+Pyramidal neurons in the prefrontal cortex of HIV-1 transgenic rats fire more spikes than control neurons during the same current step. Transgenic neurons also have a higher input resistance and a more depolarized resting potential, yet it is unclear how much of the extra firing these passive changes explain. We tested the simplest account, in which transgenic neurons are control neurons that receive a rescaled input. Two standard Morris--Lecar parameter sets, one losing rest through a Hopf bifurcation and one through a saddle-node on an invariant circle, were analyzed with nullclines, eigenvalues and continuation of equilibria and cycles. Python and XPPAUT/AUTO agreed on all seven bifurcation points within 0.002~$\mu$A/cm$^2$. Heterogeneous populations of each model were fitted only to control spike counts digitized from two published studies. Transgenic counts were then predicted from published membrane properties. Scaling the input by the resistance ratio (1.16 and 1.20) reduced prediction error by 52\% and 37\% in the saddle-node population. Adding the smaller rest-to-threshold distance overshot the data in both studies. The Hopf population failed in the second study, and both populations saturated above 200~pA. Higher resistance therefore explains a substantial part of the extra firing at low current, but group means cannot exclude an additional change in active conductances.
+\end{abstract}
+\begin{IEEEkeywords}
+Bifurcation, computational neuroscience, HIV-1 transgenic rat, Morris--Lecar model, phase-plane analysis, steady-state stability.
+\end{IEEEkeywords}}
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+\IEEEPARstart{C}{ognitive} impairment is reported in many people living with HIV, although its frequency, classification and causes are debated \cite{r209,r210,r203,r208}. The prefrontal cortex is one of the affected regions. Human studies link its structure and connectivity to memory and to stress in people with HIV \cite{r506,r508}, and a recent review describes how viral proteins disturb its circuits \cite{r001}. At the cellular level, the HIV-1 transgenic (Tg) rat expresses viral proteins without viral replication. Two patch-clamp studies found that pyramidal neurons in the medial prefrontal cortex of these rats need less current to fire and produce more spikes per current step than control neurons \cite{r013,r015}.
+
+The same studies report that Tg neurons differ in passive properties. Their input resistance is higher and their resting potential is closer to threshold. By Ohm's law, both changes make a given current more effective. This suggests a simple hypothesis: a Tg neuron is a control neuron whose input has been multiplied by a constant. If this holds, no change in the voltage-dependent conductances is needed to explain the extra spikes. If it fails, the residual shows where active mechanisms must contribute. The distinction matters because the two accounts point to different drug targets.
+
+A dynamical model is needed to test the hypothesis. The current that first evokes a spike in a finite pulse is not the same quantity as the current at which the resting state loses stability, and the type of bifurcation determines how firing grows beyond onset \cite{rinzel1998,prescott2008}. A prediction test alone is therefore not enough. The dynamics of the model behind it must also be understood.
+
+In this work, we combine a phase-plane and bifurcation analysis with a prediction test on published spike counts. Our contributions are as follows.
+\begin{enumerate}
+\item We state the passive account as a one-parameter input-rescaling hypothesis and prove that it moves every bifurcation point by the same factor while leaving all eigenvalues unchanged.
+\item We give a side-by-side stability and bifurcation analysis of the two standard Morris--Lecar excitability classes, with independent confirmation by AUTO continuation in XPPAUT.
+\item We test the hypothesis on Tg spike counts that were not used for fitting, in two studies and with four models, including two simpler baselines.
+\item We release digitized spike-count curves with an internal check of their accuracy.
+\end{enumerate}
+
+\section{Related Work}\label{sec:lit}
+\subsection{Excitability Changes in HIV Models}
+The data used here come from \cite{r013} and \cite{r015}. Related work from the same laboratory shows that firing in Tg rats is increased at both young and older ages and that potassium channel function is altered \cite{r012}, that striatal neurons are also hyperactive \cite{r008}, and that astrocytic potassium channels are suppressed \cite{r003}. The direction of the effect depends on region and preparation. Expression of the viral protein Tat raises excitability in prefrontal pyramidal neurons but lowers it in hippocampal CA1 \cite{r004}, and CA1 neurons of Tg rats are also less excitable \cite{sokolova2019}. In vivo imaging in Tat-expressing mice found lower overall prefrontal activity during a memory task \cite{r504}, and synaptic dysfunction has been linked to microglia \cite{r509}. A rise in intrinsic excitability in slices should therefore not be read as a rise in network activity.
+
+\subsection{Models of Excitability}
+The Morris--Lecar model is a two-variable conductance model \cite{rTIT}. Its bifurcations are well studied \cite{rinzel1998,tsumoto2006,r112,ermentrout2010,rinzel2013}, and small parameter changes can move it between excitability classes \cite{prescott2008}. We do not claim novelty for these bifurcations. Recent studies show why the class matters: the effect of an ion-channel change on the firing curve depends on the neuron model, whereas its effect on rheobase is more consistent \cite{koch2023}, and the class also shapes how populations encode fast input \cite{zhang2024}. Other work addresses depolarization during long steps \cite{r616}, subthreshold variability \cite{r617} and parameter estimation from recordings \cite{r414,r419}. These estimation methods need single-cell traces, which are not public for the two studies.
+
+\subsection{Gap}
+Intrinsic excitability is usually summarized by rheobase, input resistance and firing curves reported side by side \cite{gonzalez2025,r304}. We found no published test of whether the reported passive changes in HIV-1 Tg prefrontal neurons are quantitatively sufficient for the reported change in spike counts. This statement rests on a targeted search made on 29 December 2026, not on a systematic review.
+
+\section{Model and Methods}\label{sec:met}
+The study has two parts, as shown in Fig.~\ref{fig:workflow}. The first analyzes the dynamics of a single model neuron. The second uses a population of these neurons to predict Tg spike counts from control data and published membrane properties.
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{fig_overview.pdf}
+\caption{Model and test design. (a) Interaction diagram. The drive $J$ and the fast calcium activation $m_\infty$ raise $V$. The potassium gate $w$ is activated by $V$ and represses it. (b) Prediction test. The blue curve is an example output $V(t)$ of one model neuron at $J=60$ (not data); its number of spikes is $N(J)$. The parameters $g$ and $\sigma$ are fitted to spike counts of control neurons. The input is then multiplied by $\rho$, for example the ratio of input resistances, and the result is compared with spike counts of Tg neurons.}\label{fig:workflow}\end{figure*}
+
+\subsection{Published Data}
+Two data sets are used, the Khodr data \cite{r013} and the Wayman data \cite{r015}. Both studies recorded pyramidal neurons in rat prefrontal slices with 500~ms current steps in 25~pA increments. We use only the saline groups and exclude drug arms. Membrane properties come from Table~1 of each study (Table~\ref{tab:data}). Spike counts come from Fig.~3A of \cite{r013} and the main panel of Fig.~3b of \cite{r015}.
+\begin{table}[!t]
+\caption{Published Group Means and Input Ratios}\label{tab:data}
+\centering\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.6pt}\begin{tabular}{lrrrrr}\hline
+Group & $V_r$ & $V_t$ & $R$ & $I_r$ & Neurons\\
+ & (mV) & (mV) & (M$\Omega$) & (pA) & (rats)\\\hline
+Khodr control & $-68.8$ & $-40.2$ & 184.4 & 88.8 & 28 (15)\\
+Khodr Tg & $-67.0$ & $-39.9$ & 221.1 & 70.0 & 22 (9)\\
+Wayman control & $-70.0$ & $-44.5$ & 159.4 & 90.0 & 10 (8)\\
+Wayman Tg & $-63.6$ & $-43.6$ & 185.6 & 55.0 & 15 (5)\\\hline
+\multicolumn{6}{l}{Ratio Tg/control: Khodr $\rho_R=1.199$, $\rho_P=1.265$, $\rho_I=1.269$}\\
+\multicolumn{6}{l}{\phantom{Ratio Tg/control: }Wayman $\rho_R=1.164$, $\rho_P=1.485$, $\rho_I=1.636$}\\\hline
+\end{tabular}
+
+\vspace{2pt}\parbox{\columnwidth}{\footnotesize $V_r$: resting potential, $V_t$: spike threshold, $R$: input resistance, $I_r$: rheobase. Neuron counts for Khodr refer to Fig.~3A of \cite{r013}, for Wayman to Table~1 of \cite{r015}.}
+\end{table}
+
+We read each symbol center with two rules, a half-level edge and a masked template match. For Wayman the readings are internally verifiable. A mean over $n$ neurons must be a multiple of $1/n$. The digitized means multiplied by $n$ gave 0.06, 3.00, 14.00 and 25.02 for controls ($n=10$) and 2.00, 18.06, 37.06 and 53.01 for Tg ($n=15$), so all eight products lie within 0.07 of an integer. The Tg symbol at 25~pA is partly covered and was read from its two visible sides. For Khodr the image is smaller. Tests on fully visible symbols showed errors up to about 0.2 spikes. Control points at 25, 50, 125 and 175~pA and the Tg point at 25~pA are hidden by other symbols and were left missing. Fig.~\ref{fig:data} shows the resulting data.
+\begin{figure*}[!t]\centering\includegraphics[width=.98\textwidth]{fig_data.pdf}
+\caption{Published group data. (a), (b) Spike counts per 500~ms step, digitized. Error bars are SEM where the bar is visible. Shaded currents are used only to test extrapolation. (c) Distance from rest to threshold; the number is the distance in mV. (d) Input resistance. W: Wayman \cite{r015}, K: Khodr \cite{r013}. Error bars in (c) and (d) are the published $\pm$ values.}\label{fig:data}\end{figure*}
+
+\subsection{Morris--Lecar System}
+The membrane is modeled as a capacitor in parallel with three ionic pathways: leak, calcium and potassium. Fig.~\ref{fig:workflow}(a) shows how the variables interact. Let $V$ (mV) be the membrane potential, $w$ the open fraction of potassium channels and $J$ (\den) the drive. With time $t$ in \ms,
+\begin{align}
+C\dot V&=J-g_L(V-E_L)-g_{Ca}m_\infty(V)(V-E_{Ca})\nonumber\\
+&\quad-g_Kw(V-E_K),\label{eq:v}\\
+\dot w&=\lambda(V)\,[w_\infty(V)-w],\label{eq:w}
+\end{align}
+where
+\begin{align}
+m_\infty&=\tfrac12\!\left[1+\tanh\tfrac{V-V_1}{V_2}\right]\!,\;
+w_\infty=\tfrac12\!\left[1+\tanh\tfrac{V-V_3}{V_4}\right]\!,\\
+\lambda&=\phi\cosh\tfrac{V-V_3}{2V_4}.
+\end{align}
+Table~\ref{tab:par} lists the parameters. The two sets are the standard Hopf and saddle-node sets \cite{rinzel1998,ermentrout2010,rinzel2013}. We call them class~II and class~I after the shape of their firing curves.
+\begin{table}[!t]
+\caption{Model Parameters}\label{tab:par}
+\centering\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}\begin{tabular}{llrrl}\hline
+Symbol & Meaning & Class II & Class I & Unit\\\hline
+$C$ & capacitance & 20 & 20 & $\mu$F/cm$^2$\\
+$g_L$ & leak conductance & 2 & 2 & mS/cm$^2$\\
+$g_{Ca}$ & calcium conductance & 4.4 & 4 & mS/cm$^2$\\
+$g_K$ & potassium conductance & 8 & 8 & mS/cm$^2$\\
+$E_L$ & leak reversal & $-60$ & $-60$ & mV\\
+$E_{Ca}$ & calcium reversal & 120 & 120 & mV\\
+$E_K$ & potassium reversal & $-84$ & $-84$ & mV\\
+$V_1,V_2$ & Ca midpoint, slope & $-1.2$, 18 & $-1.2$, 18 & mV\\
+$V_3,V_4$ & K midpoint, slope & 2, 30 & 12, 17.4 & mV\\
+$\phi$ & recovery rate & 0.04 & 1/15 & ms$^{-1}$\\\hline
+\end{tabular}
+
+\vspace{2pt}\parbox{\columnwidth}{\footnotesize Source of both sets: \cite{rinzel1998,ermentrout2010}.}\end{table}
+
+We assume that (i) the membrane is isopotential, (ii) calcium activation is instantaneous, (iii) the gate is deterministic, (iv) the drive is constant during a step, and (v) there is no spike-frequency adaptation. The model is a minimal description of excitability. Its calcium current stands for all fast inward current, so its parameters are not estimates for rat neurons.
+
+\subsection{Equilibria and Stability}
+The nullclines are
+\begin{equation}
+w=\frac{J-g_L(V-E_L)-g_{Ca}m_\infty(V-E_{Ca})}{g_K(V-E_K)},\;\; w=w_\infty.\label{eq:null}
+\end{equation}
+Substituting the second into the first shows that $V^*$ is an equilibrium if and only if $J=F(V^*)$ with
+\begin{equation}
+\begin{split}F(V)={}&g_L(V-E_L)+g_{Ca}m_\infty(V-E_{Ca})\\&+g_Kw_\infty(V-E_K).\end{split}\label{eq:F}
+\end{equation}
+Because $F\to\pm\infty$ as $V\to\pm\infty$ and it is continuous, at least one equilibrium exists for every $J$. It is unique when $F$ is strictly increasing. Three equilibria coexist for $J$ between the local extrema of $F$. The Jacobian at an equilibrium is
+\begin{equation}
+A=\begin{pmatrix}a&-g_K(V-E_K)/C\\ \lambda w_\infty'&-\lambda\end{pmatrix},\label{eq:jac}
+\end{equation}
+\begin{equation}
+a=-\bigl[g_L+g_{Ca}\bigl(m_\infty+m_\infty'(V-E_{Ca})\bigr)+g_Kw_\infty\bigr]/C,
+\end{equation}
+where primes denote derivatives in $V$. With $T=\mathrm{tr}A=a-\lambda$ and $D=\det A$, direct expansion gives
+\begin{equation}
+D=\frac{\lambda}{C}F'(V^*),\qquad \mu_{1,2}=\tfrac12\bigl(T\pm\sqrt{T^2-4D}\bigr).\label{eq:det}
+\end{equation}
+Equation (\ref{eq:det}) links geometry to stability. Every equilibrium on a decreasing part of $F$ has $D<0$ and is a saddle. A saddle-node bifurcation occurs where $F'=0$. A Hopf bifurcation requires $T=0$ with $D>0$, and its criticality follows from the first Lyapunov coefficient $\ell_1$. We evaluated the sign of $\ell_1$ from a local cubic fit in rotation coordinates.
+
+\subsection{Rescaling Hypothesis}
+Let a control neuron receive $J=gI$ for injected current $I$ (pA), with gain $g$ in \den{} per pA. As shown in Fig.~\ref{fig:workflow}(b), the passive account states that the Tg neuron obeys the same equations with
+\begin{equation}
+J_{Tg}=\rho\,g\,I.\label{eq:rho}
+\end{equation}
+\textit{Proposition.} Under (\ref{eq:rho}), an equilibrium or cycle bifurcation of the control system at $I_c$ occurs in the Tg system at $I_c/\rho$. The equilibrium, the Jacobian and all eigenvalues at the two points are identical.
+\textit{Proof.} The current enters (\ref{eq:v}) and (\ref{eq:w}) only through $J$. The Tg vector field at $I/\rho$ therefore equals the control vector field at $I$ for every state, so the two flows coincide. $\square$
+
+The hypothesis thus predicts a pure compression of the current axis. It is falsified by any change in the shape of the count curve that compression cannot produce. We compare these values of $\rho$, none of which uses spike counts:
+\begin{equation}
+\begin{split}
+\rho_0&=1,\qquad \rho_R=\frac{R_{Tg}}{R_C},\\
+\rho_P&=\frac{(V_t-V_r)_C/R_C}{(V_t-V_r)_{Tg}/R_{Tg}},\qquad \rho_I=\frac{I_{r,C}}{I_{r,Tg}}.
+\end{split}
+\end{equation}
+The value $\rho_R$ uses only the steady voltage response. The value $\rho_P$ is the ratio of the Ohmic currents that reach threshold. The value $\rho_I$ uses measured rheobase. A refitted ratio $\hat\rho$ that minimizes the Tg error gives the best result that any rescaling can reach.
+
+\subsection{Population Model and Fitting}
+A single deterministic neuron yields integer counts, but group means rise smoothly. Neurons differ in size and input resistance, so we let the gain vary as $g e^{\sigma Z}$ with standard normal $Z$. Let $N(J)$ be the number of upward crossings of 0~mV during a 500~ms step from rest. The group mean is
+\begin{equation}
+\bar N(I)=\int N\bigl(\rho\,g\,e^{\sigma z}I\bigr)\,\varphi(z)\,dz,\label{eq:pop}
+\end{equation}
+where $\varphi$ is the standard normal density. We evaluated (\ref{eq:pop}) with 400 equal-probability quantiles. The two unknowns $g$ and $\sigma$ were estimated by least squares from control counts only, at 25--100~pA for Wayman and at the four legible currents up to 200~pA for Khodr. Tg counts over the same range were held out. Khodr counts at 225--300~pA test extrapolation.
+
+Two baselines have the same number of fitted parameters. The first is a leaky integrate-and-fire (LIF) population with the same time constant, $C/g_L=10$~\ms{} \cite{passive}. The second is a threshold-linear curve $\max(0,k(\rho I-I_0))$ without dynamics. We report the root mean square error (RMSE) and the skill $1-\mathrm{RMSE}(\rho)/\mathrm{RMSE}(\rho_0)$.
+
+Uncertainty was propagated with 1000 parametric bootstrap draws. Each draw perturbed the membrane properties by their published errors and refitted the control group. Wayman counts were perturbed by the published SEM and the reading error. Most Khodr error bars are hidden, so only the reading error of 0.2 spikes was used, and those intervals are too narrow.
+
+\subsection{Numerical Methods and Sensitivity}
+Trajectories were computed with SciPy \texttt{solve\_ivp} \cite{rDOI}. The problem is smooth and only mildly stiff, so we used the explicit RK45 method at three tolerances and compared it with LSODA and the implicit Radau method. Count curves used a vectorized fourth-order Runge--Kutta scheme with a 0.05~\ms{} step. Equilibrium bifurcations were found as roots of $T$ and $D$ with Brent's method and checked against a centered finite-difference Jacobian. Stable cycles were found by forward integration and unstable cycles by integration in reverse time. All points were then recomputed with AUTO in XPPAUT \cite{xpp2002}, which solves a boundary-value problem and shares no code with our analysis.
+
+Sensitivity of the onset drive, at which the resting state first loses stability, was measured one parameter at a time and with Sobol indices from 4096 base samples. Conductances, slopes, $\phi$ and $C$ varied by $\pm10$\%, and $V_1$, $V_3$ and $E_L$ by $\pm2$~mV.
+
+\section{Results}\label{sec:res}
+\subsection{Phase Planes and Steady States}
+\begin{figure*}[!t]\centering\includegraphics[width=.95\textwidth]{fig_phase.pdf}
+\caption{Phase planes. Arrows show flow direction only. Colored curves are trajectories from the marked starting points. Filled circles are stable equilibria, open diamonds saddles and open crosses unstable nodes or foci. (a)--(c) Class~II set. (d)--(f) Class~I set.}\label{fig:phase}\end{figure*}
+Fig.~\ref{fig:phase} shows the phase planes and Table~\ref{tab:eq} the eigenvalues. In the class~II set $F$ is strictly increasing over the tested range, so there is one equilibrium for each drive. At $J=60$ it is a stable focus and a perturbation decays with small oscillations. At $J=90$ a stable focus coexists with a stable cycle, separated by an unstable cycle. A brief stimulus can then switch the neuron between silence and repetitive firing. At $J=120$ the equilibrium is an unstable node and all three trajectories converge to the cycle.
+
+The class~I set has three equilibria at $J=30$. The resting state is a stable node. The stable manifold of the saddle acts as a true threshold: trajectories that start beyond it make one large excursion before returning. At $J=45$ only one unstable equilibrium remains and the neuron fires repetitively, moving slowly past the location where the resting state disappeared. At $J=125$ the upper equilibrium is stable. The neuron is depolarized but silent, a state known as depolarization block.
+\begin{table}[!t]
+\caption{Equilibria and Eigenvalues (\upshape ms$^{-1}$)}\label{tab:eq}
+\centering\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}\begin{tabular}{lrrrll}\hline
+Set & $J$ & $V^*$ & $w^*$ & Eigenvalues & Type\\\hline
+II & 60 & $-36.75$ & 0.070 & $-0.0549\pm0.0629i$ & stable focus\\
+II & 90 & $-26.60$ & 0.129 & $-0.0094\pm0.0803i$ & stable focus\\
+II & 120 & $-14.46$ & 0.250 & $0.1969$, $0.0191$ & unstable node\\
+II & 230 & $9.35$ & 0.620 & $-0.0339\pm0.1536i$ & stable focus\\
+I & 30 & $-41.85$ & 0.002 & $-0.0716$, $-0.1567$ & stable node\\
+I & 30 & $-19.56$ & 0.026 & $0.1536$, $-0.0673$ & saddle\\
+I & 30 & $3.87$ & 0.282 & $0.0939\pm0.1722i$ & unstable focus\\
+I & 45 & $5.09$ & 0.311 & $0.0702\pm0.2015i$ & unstable focus\\
+I & 100 & $8.46$ & 0.400 & $-0.0026\pm0.2534i$ & stable focus\\
+I & 125 & $9.70$ & 0.434 & $-0.0306\pm0.2634i$ & stable focus\\
+\hline
+\end{tabular}\end{table}
+
+\subsection{Stability Along the Branches}
+\begin{figure*}[!t]\centering\includegraphics[width=.95\textwidth]{fig_eigen.pdf}
+\caption{Stability along the equilibrium branches. (a), (b) Real parts of both eigenvalues; solid and dotted curves show the larger and the smaller value. Circles mark Hopf points and squares saddle-node points. (c) Path of each set in the trace--determinant plane as $V^*$ increases (triangle: start). The gray region above the parabola $D=T^2/4$ contains foci.}\label{fig:eigen}\end{figure*}
+Fig.~\ref{fig:eigen} shows how stability is lost. In the class~II set the leading eigenvalue is a complex pair that crosses zero at two drives. In the class~I set the resting node and the saddle approach each other and a real eigenvalue reaches zero. In the trace--determinant plane the class~II path crosses the line $T=0$ at $D>0$, whereas the class~I path first crosses $D=0$. The two sets therefore lose rest through different mechanisms, although both start as stable states with similar resting potentials ($-60.9$ and $-59.5$~mV).
+
+\subsection{Bifurcations}
+\begin{figure*}[!t]\centering\includegraphics[width=.95\textwidth]{fig_bifurcation.pdf}
+\caption{Bifurcation diagrams with drive $J$ as parameter. (a), (b) Equilibria and the minimum and maximum of cycles from Python (curves) and AUTO (circles). H: Hopf points, SN: saddle-node points. (c), (d) Steady firing rate, and the rate obtained by counting spikes in one 500~ms step from rest.}\label{fig:bif}\end{figure*}
+\begin{table}[!t]
+\caption{Bifurcation Points (\upshape\den)}\label{tab:bif}
+\centering\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrr}\hline
+Set & Event & Python & AUTO & $|$diff.$|$\\\hline
+II & Fold of cycles, lower & 88.2935 & 88.2933 & 0.0002\\
+II & Hopf H1, subcritical & 93.8576 & 93.8576 & $<$0.0001\\
+II & Hopf H2, subcritical & 212.0188 & 212.0188 & $<$0.0001\\
+II & Fold of cycles, upper & 216.8988 & 216.8998 & 0.0010\\
+I & Saddle-node SN1 (onset) & 39.9632 & 39.9632 & $<$0.0001\\
+I & Hopf H3, subcritical & 97.7879 & 97.7882 & 0.0003\\
+I & Fold of cycles, upper & 116.1099 & 116.1094 & 0.0005\\\hline
+\end{tabular}
+
+\vspace{2pt}\parbox{\columnwidth}{\footnotesize Python values for cycle folds are from bisection on simulated cycles. The others are roots of $T$ or $F'$.}\end{table}
+Fig.~\ref{fig:bif} and Table~\ref{tab:bif} summarize the transitions. All three Hopf points have $\ell_1>0$ and are subcritical, so each creates an unstable cycle that folds into the stable one. The second saddle-node point of the class~I set lies at $J=-9.95$, outside the range of depolarizing current. Python and AUTO differ by at most 0.001~\den, and each analytic root agrees with the finite-difference Jacobian within $10^{-7}$~\den.
+
+The firing curves differ as expected. The class~II rate jumps from zero to about 8~Hz at onset and then stays below 16~Hz. The class~I rate starts near zero and rises continuously to 26~Hz. In both sets the 500~ms count follows the steady rate where a stable cycle exists. Outside this range a few transient spikes still occur, both above the upper cycle fold before the neuron falls silent and below the class~II onset. The class~II set emits a single spike from $J=71$, well below the fold of cycles at 88.29. This confirms that rheobase in a finite pulse is not a stability boundary (Fig.~\ref{fig:traces}).
+\begin{figure*}[!t]\centering\includegraphics[width=.95\textwidth]{fig_traces.pdf}
+\caption{Responses to a 500~ms step (black bar) from rest. (a) Class~II: one spike below the cycle fold, then a jump to five spikes between $J=88$ and 89. (b) Class~I: the count grows gradually from onset.}\label{fig:traces}\end{figure*}
+
+\subsection{XPPAUT Analysis}
+\begin{figure*}[!t]\centering\includegraphics[width=.9\textwidth]{fig_xppaut.pdf}
+\caption{XPPAUT output (cropped to the plot frame; axis numbers redrawn for legibility). (a), (b) Nullclines, direction field and trajectories. The curves with a local minimum and maximum are the $V$-nullclines. (c), (d) AUTO continuation. Red: stable equilibria, black: unstable equilibria, green: stable cycles, blue open circles: unstable cycles.}\label{fig:xpp}\end{figure*}
+Fig.~\ref{fig:xpp} shows the independent analysis. XPPAUT reproduces the bistable phase plane at $J=90$ and the three equilibria at $J=30$. AUTO follows the cycles born at H1 through both folds to H2, and those born at H3 to the saddle-node point, where the period diverges. We also compared spike counts for 20 drives, ten per set. All 20 counts were identical.
+
+\subsection{Predicting Transgenic Spike Counts}
+\begin{figure*}[!t]\centering\includegraphics[width=.97\textwidth]{fig_prediction.pdf}
+\caption{Test of the rescaling hypothesis. (a), (b), (d), (e) Morris--Lecar populations fitted to control counts (circles) and compared with held-out Tg counts (squares). Open squares and shading mark currents beyond the fitted range. (c), (f) Error on Tg counts for four models. Colors as in (a).}\label{fig:pred}\end{figure*}
+\begin{table}[!t]
+\caption{Error on Held-Out Tg Counts (RMSE, Spikes per 500~\upshape ms)}\label{tab:pred}
+\centering\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{2.9pt}\begin{tabular}{llrrrrrr}\hline
+ & & & \multicolumn{4}{c}{Prediction with} & Refit\\\cline{4-7}
+Study & Model & Control & $\rho_0$ & $\rho_R$ & $\rho_P$ & $\rho_I$ & ($\hat\rho$)\\\hline
+Wayman & Class II & 0.05 & 0.87 & \textbf{0.42} & 0.43 & 0.72 & 0.18\\
+ & Class I & 0.06 & 0.86 & \textbf{0.41} & 0.66 & 1.02 & 0.27\\
+ & LIF & 0.09 & 0.86 & \textbf{0.41} & 1.32 & 2.07 & 0.37\\
+ & Linear & 0.00 & 0.87 & \textbf{0.41} & 0.62 & 1.06 & 0.20\\
+\hline
+Khodr & Class II & 0.42 & 1.17 & \textbf{1.10} & 1.24 & 1.25 & 1.01\\
+ & Class I & 0.20 & 1.08 & \textbf{0.67} & 0.77 & 0.78 & 0.66\\
+ & LIF & 0.14 & 1.10 & \textbf{0.25} & 0.70 & 0.72 & 0.13\\
+ & Linear & 0.02 & 1.08 & \textbf{0.24} & 0.56 & 0.58 & 0.21\\
+\hline
+\end{tabular}
+
+\vspace{2pt}\parbox{\columnwidth}{\footnotesize Control: fit error. The refitted ratio uses Tg data, so it is a lower bound and not a prediction. Bold: best prediction.}\end{table}
+Fig.~\ref{fig:pred} and Table~\ref{tab:pred} give the main result. Both populations reproduced the Wayman control group closely (RMSE 0.05 and 0.06 spikes). Without rescaling they underestimated Tg counts by 0.77 spikes on average.
+
+Scaling by $\rho_R$ reduced the error in every model and both studies. In the class~I population the reduction was 52\% for Wayman and 37\% for Khodr. The mean gap between predicted and observed counts shrank from $-0.77$ to $-0.35$ spikes in Wayman and from $-0.94$ to $-0.11$ in Khodr. Resistance alone therefore predicts slightly too few spikes.
+
+Adding the shorter distance to threshold gave $\rho_P=1.485$ for Wayman and 1.265 for Khodr. The bias of the class~I population became positive ($+0.46$ and $+0.12$ spikes) and the error exceeded that of $\rho_R$ in all eight cases, although only marginally for class~II in Wayman (0.43 against 0.42). The rheobase ratio, which is larger still in Wayman, was worse again. For comparison, the best ratio lay between 1.12 and 1.32 in all eight cases. In the class~I population it was 1.26 for Wayman and 1.18 for Khodr, compared with resistance ratios of 1.16 and 1.20.
+
+Unlike Wayman, the Khodr data separate the two excitability classes. The class~II population could not fit the control curve well (RMSE 0.42 against 0.20) and gained almost nothing from rescaling. Its count is limited to eight spikes per step, and heterogeneity cannot remove this ceiling.
+
+Compared with the two baselines, the Morris--Lecar populations were not the most accurate. In Khodr the threshold-linear curve with $\rho_R$ had an RMSE of 0.24, against 0.67 for class~I. The reason is saturation. Beyond 200~pA the observed count keeps rising to 13.6, whereas both populations predict fewer than seven spikes because part of the population enters depolarization block. The conclusion about $\rho$ does not depend on this defect, since all four models rank $\rho_R$ ahead of $\rho_0$. A sodium--potassium model with an M-current (Supplement~S4) does not saturate. With $g_M=0.25$ and $\rho_R$ its Tg error is 0.22 spikes up to 200~pA and 0.46 spikes at 225--300~pA, against 0.67 and 5.45 for class~I.
+
+\subsection{Uncertainty}
+\begin{figure*}[!t]\centering\includegraphics[width=.95\textwidth]{fig_bootstrap.pdf}
+\caption{Uncertainty and skill. (a), (b) Bootstrap distributions of the gain ratio in the class~I population. Dotted lines are medians and the gray line marks $\rho=1$. The refitted distribution for Khodr is too narrow because its published error bars are hidden. (c) Reduction in Tg error relative to no change. Negative values mean that rescaling made the prediction worse.}\label{fig:boot}\end{figure*}
+Fig.~\ref{fig:boot} shows that the data cannot separate $\rho_R$ from $\rho_P$ statistically. In the class~I population the ratio $\rho_R/\hat\rho$ had a median of 0.90 (95\% interval 0.53 to 1.23) for Wayman and 1.03 (0.88 to 1.19) for Khodr. The corresponding values of $\rho_P/\hat\rho$ were 1.15 (0.68 to 1.68) and 1.08 (0.89 to 1.32). All four intervals include one. The ordering of the point estimates is consistent across the two studies, but it is not significant. The studies also share authors and methods, so they are not fully independent replications.
+
+As a further check, a class~I population fitted to one control group predicted the other control group with an RMSE of 0.50 (Wayman to Khodr) and 0.42 spikes (Khodr to Wayman). This difference between the control groups of the two studies is about half of the unscaled Tg effect.
+
+\subsection{Rheobase}
+\begin{figure}[!t]\centering\includegraphics[width=.95\columnwidth]{fig_rheobase.pdf}
+\caption{Rheobase from the Ohmic estimate $P=(V_t-V_r)/R$. The scaled version multiplies $P$ by one factor fixed on the Khodr control group (asterisk). Error bars are the published $\pm$ values.}\label{fig:rheo}\end{figure}
+The passive estimate can also be tested against rheobase (Fig.~\ref{fig:rheo}). The unscaled Ohmic current overestimated rheobase by 58.4~pA on average over three groups. One factor fixed on the Khodr control group lowered the mean error to 2.8~pA, with the largest residual, 6.7~pA, in Wayman Tg. The passive ratio thus describes the first spike better than it describes the number of spikes. This is consistent with the overshoot seen above.
+
+\subsection{Sensitivity and Parameter Maps}
+\begin{figure*}[!t]\centering\includegraphics[width=.96\textwidth]{fig_sensitivity.pdf}
+\caption{Sensitivity. (a) Total Sobol indices of the onset drive with 95\% bootstrap intervals. (b) Change in onset for the upper (solid) and lower (pale) bound of each parameter. (c), (d) Control fit error of the class~I population. The star is the optimum and the white contour encloses errors below 0.2 (c) and 0.4 (d) spikes.}\label{fig:sens}\end{figure*}
+\begin{figure*}[!t]\centering\includegraphics[width=.93\textwidth]{fig_maps.pdf}
+\caption{Spike count in a 500~ms step from rest, with analytic bifurcation loci. (a) Class~II set, varying the recovery rate. (b) Class~I set, varying the potassium midpoint $V_3$. Dotted lines mark the reference values. In (b) the Hopf locus meets the fold locus at $V_3=5.15$~mV, and the two fold loci vanish at $V_3=4.29$~mV.}\label{fig:maps}\end{figure*}
+The onset drive depends mainly on the inward activation curve (Fig.~\ref{fig:sens}(a), (b)). The slope $V_2$ and midpoint $V_1$ together account for 52\% of the variance (sum of first-order indices) in class~II and 57\% in class~I. The leak conductance $g_L$, the model counterpart of $1/R$, ranks second in class~I (25\%) and fourth in class~II (8\%). Total and first-order indices are nearly equal, so interactions are weak. Under these variations the onset ranged from 64 to 132~\den{} in class~II and from 27 to 55~\den{} in class~I (95\% ranges).
+
+The rate $\phi$ has almost no influence on onset. In class~I its effect is exactly zero, because $\phi$ enters $D$ only as a positive factor in (\ref{eq:det}). It does control the count (Fig.~\ref{fig:maps}(a)), which shows that onset and firing rate can change independently. Fig.~\ref{fig:maps}(b) shows that lowering $V_3$ by 7~mV alone changes the onset from saddle-node to Hopf (Bogdanov--Takens point at $V_3=5.15$~mV, Supplement~S2). A small change in potassium activation could therefore alter the shape of the count curve in a way that input rescaling cannot. The control fits are well defined in Khodr, while in Wayman $g$ and $\sigma$ partly compensate each other (Fig.~\ref{fig:sens}(c), (d)).
+
+\subsection{Numerical Verification}
+RK45 at relative tolerances of $10^{-6}$, $10^{-8}$ and $10^{-10}$, LSODA and Radau agreed on the cycle period within $10^{-6}$~\ms{} (73.4884~\ms{} for class~II at $J=120$ and 58.6214~\ms{} for class~I at $J=60$) and on all spike counts. The fixed-step error decreased with the fourth power of the step. Halving the step from 0.05 to 0.025~\ms{} changed none of 1040 counts. Convergence, digitization checks and extrapolation are shown in the supplementary material.
+
+\section{Discussion}\label{sec:dis}
+\subsection{Interpretation}
+The results support a graded answer to the title question. Scaling a control population by the resistance ratio removed about half of the prediction error in Wayman and over a third in Khodr, without any adjustment to Tg spike data. The best possible ratio is close to the resistance ratio in Khodr and lies between the resistance and passive ratios in Wayman. Resistance is therefore the best supported single passive factor. It does not explain everything: an error of 0.41 to 0.67 spikes remains, and in Khodr most of it comes from the shape of the model curve rather than from the ratio.
+
+The overshoot of the passive ratio is informative. In a purely Ohmic neuron a depolarized rest shortens the distance to threshold and should add spikes. The data show fewer spikes than this prediction. One possible reason is that depolarization also inactivates sodium channels and activates potassium channels, which offsets the gain. Another is that the passive ratio describes only the approach to the first spike, whereas later spikes depend on recovery after each spike. The rheobase result, where the passive estimate works well, favors the second reading. Both are hypotheses that our data cannot test.
+
+The steady states have direct biological readings. The low-voltage equilibrium is rest, and its loss of stability is the onset of tonic firing. The saddle in the class~I set is a voltage threshold. The bistable range of the class~II set would allow a short input to switch a neuron into persistent firing. The upper stable state is depolarization block, in which strong input silences the neuron. Signs of overexcitation, including inactivation, were also reported at higher currents in \cite{r015}. Under rescaling, a Tg neuron would reach this state at a current smaller by the factor $1/\rho$.
+
+The analysis favors class~I over class~II dynamics for these cells. The observed mean count starts near zero and grows smoothly, and the class~II ceiling is too low. This agrees with the view that a two-variable model can represent different mechanisms of spike initiation by moving its recovery curve \cite{prescott2008}. Group means alone do not prove the class of single neurons, because heterogeneity can smooth a class~II onset.
+
+\subsection{Limitations}
+The main limitation of this study is its data. They are group means read from figures, whereas single-cell curves could reveal subgroups that a lognormal spread hides. Spike counts and membrane properties come from largely the same neurons, so the Tg test is held out from fitting but not from the sample. Most Khodr error bars are hidden, so its intervals are too narrow. We also knew the published Tg results before designing the test, and the analysis was not preregistered.
+
+The ratio $\rho_R$ itself is uncertain. The direction of the resistance change in \cite{r013} is described differently in one passage of the text and in the table, and we used the table. If the text were correct, $\rho_R$ would fall below one and the resistance account would fail for that study. An overall genotype effect on input resistance is reported in \cite{r015}, but the post hoc test does not mark the two saline groups as different.
+
+On the model side, the Morris--Lecar system saturates too early for Khodr currents above 200~pA. This saturation is absent in the sodium--potassium model of Supplement~S4, but that model was added after the main results were known. Input rescaling is also an approximation. If $g_L$ itself is lowered, the Tg error remains smaller than without any change in all models, but its size depends on the model (Supplement~S3). Results from rat slices also cannot be transferred to cognitive symptoms in patients. Credible use beyond this setting would need independent data and a stated context of use \cite{r704}.
+
+\subsection{Testable Predictions}
+The proposition yields a direct experiment. If rescaling is correct, count curves plotted against $I\cdot R$ for each neuron should coincide between genotypes. A shunt that restores input resistance in Tg neurons, for example with dynamic clamp, should remove most of the difference below 100~pA. A remaining difference would isolate the contribution of active conductances.
+
+\section{Conclusion}\label{sec:con}
+We tested whether input rescaling alone can explain the hyperexcitability of prefrontal neurons in HIV-1 Tg rats. Phase-plane, eigenvalue and continuation analysis of two Morris--Lecar sets, confirmed by AUTO, showed how rescaling acts: it shifts every bifurcation by one factor and changes no eigenvalue.
+
+Heterogeneous populations fitted only to control data showed that the published increase in input resistance removes 37--52\% of the error in predicted Tg counts in the class~I population, whereas adding the shorter distance to threshold overpredicts firing. Higher resistance is thus a substantial but partial explanation at low current.
+
+Group means do not exclude an active contribution. The next steps are to repeat the test on single-neuron recordings with a model that includes sodium channels and adaptation, as explored in Supplement~S4.
+
+\section*{Data and Code Availability}
+Code, digitized data, XPPAUT files and all figures are available at \url{https://github.com/BintangAdhityaKuncoroPutra/ComputationalBiology}. Running \texttt{python kode/reproduce.py} regenerates every number and figure. An archival DOI will be added after the first release. The source articles are available at PubMed Central (PMC4983475 and PMC4908633). Their figures are not redistributed.
+
+\section*{Author Contributions}
+B. A. K. Putra is the sole author and was responsible for conceptualization, literature retrieval, methodological decisions, model design, figure digitization, numerical analysis, validation, drafting, review and editing of the manuscript, and final approval.
+
+\section*{Acknowledgment}
+AI tools assisted with brainstorming, code generation, preliminary analysis of results, and determining the direction of model revisions. The author made all research decisions and takes full responsibility for the content of the manuscript.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
