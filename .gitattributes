@@ -1,0 +1,3 @@
+# Keep unrelated coursework in Git while excluding it from project archives.
+/student export-ignore
+/student/** export-ignore
